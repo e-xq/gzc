@@ -79,7 +79,7 @@ body{display:flex;flex-direction:column}
 #right-panel{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
 
 .toolbar {
-  height: 54px; padding: 6px 14px 0;
+  height: 54px; padding: 0 14px 6px;
   background: var(--surface-0);
   border-bottom: 1px solid var(--outline-v);
   display: flex; align-items: center; gap: 10px;
@@ -90,7 +90,8 @@ body{display:flex;flex-direction:column}
 .cat-chips {
   display: flex; gap: 6px; flex-wrap: nowrap;
   overflow-x: scroll; flex: 1;
-  padding-bottom: 7px;
+  transform: scaleY(-1);
+  padding-bottom: 9px;
 }
 .cat-chips::-webkit-scrollbar { height: 6px; }
 .cat-chips::-webkit-scrollbar-track { background: transparent; }
@@ -99,7 +100,7 @@ body{display:flex;flex-direction:column}
   border-radius: 3px;
 }
 .cat-chips::-webkit-scrollbar-thumb:hover { background: var(--on-surface-v); }
-.chip{display:inline-flex;align-items:center;gap:3px;padding:5px 12px;border-radius:100px;border:1px solid var(--outline-v);background:var(--surface-0);cursor:pointer;font-size:12px;font-weight:500;white-space:nowrap;transition:all .15s;flex-shrink:0}
+.chip{display:inline-flex;align-items:center;gap:3px;padding:6px 14px;position:relative;transform:scaleY(-1);border-radius:100px;border:1px solid var(--outline-v);background:var(--surface-0);cursor:pointer;font-size:12px;font-weight:500;white-space:nowrap;transition:all .15s;flex-shrink:0}
 .chip:hover{background:var(--surface-c);border-color:var(--primary)}
 .chip.active{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
 .chip-cnt{font-size:11px;background:rgba(0,0,0,.08);padding:1px 5px;border-radius:100px}
@@ -240,12 +241,20 @@ input[type=checkbox]{accent-color:var(--primary);width:15px;height:15px;cursor:p
   .search-wrap{flex:1;min-width:0}
   .search-input{width:100%!important;min-width:0}
   .chip{padding:8px 16px;font-size:14px}
-  .coin-card{padding:18px 16px 16px}
-  .card-name{font-size:18px}
-  .card-sub{font-size:14px}
-  .card-nums{font-size:14px;gap:16px}
+  .coin-card{padding:12px 13px 11px;gap:8px}
+  .card-name{font-size:15px;margin:3px 0 1px}
+  .card-sub{font-size:12px;margin-bottom:4px}
+  .card-nums{font-size:12px;gap:9px}
+  .chip{padding:6px 13px;font-size:12px}
+  .chip::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -10px; height: 10px;
+  }
+  .cat-badge{font-size:10px;padding:1px 7px}
   .cat-badge{font-size:13px;padding:3px 10px}
-  .act-btn{width:40px;height:40px}
+  .act-btn{width:30px;height:30px}
+  .act-btn .material-icons-round{font-size:16px}
   .act-btn .material-icons-round{font-size:20px}
   .stats-bar{padding:12px 16px;gap:16px}
   .stat{font-size:14px}
@@ -365,7 +374,17 @@ body.editing .coin-card .card-actions {
 .cell-sub { font-weight: 600; color: var(--primary); }
 
 /* ============ 底部统计栏 ============ */
-.stats-bar { justify-content: space-between; }
+.stats-bar {
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+.stats-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+.edit-toggle { flex-shrink: 0; }
 .stats-info { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; min-width: 0; }
 .edit-toggle {
   display: inline-flex; align-items: center; gap: 6px;
@@ -451,7 +470,16 @@ body.editing .edit-toggle .material-icons-round { color: inherit; }
   pointer-events: auto;
 }
 @media (max-width: 768px) {
-  .batch-bar { left: 12px; right: 12px; }
+  .batch-bar {
+    left: 10px; right: 10px;
+    padding: 8px 10px; gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .batch-bar::-webkit-scrollbar { display: none; }
+  .batch-bar > * { flex-shrink: 0; }
+  .batch-bar .btn-sm { height: 30px; padding: 0 10px; font-size: 12px; }
 }
 @media (min-width: 769px) {
   .batch-bar { left: auto; right: 24px; max-width: 620px; }
@@ -471,4 +499,26 @@ body.editing .fab {
   height: 0;
   flex-shrink: 0;
   transition: height 300ms cubic-bezier(.32, .72, 0, 1);
+}
+
+/* ===== 弹窗底部按钮 ===== */
+.modal-footer { flex-wrap: wrap; }
+.modal-footer .btn { white-space: nowrap; }
+.modal-footer .btn .material-icons-round { flex-shrink: 0; }
+
+@media (max-width: 768px) {
+  .modal-footer {
+    gap: 8px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+  .modal-footer .btn {
+    flex: 1 1 calc(50% - 4px);
+    min-width: 0;
+    justify-content: center;
+    white-space: nowrap;
+    font-size: 13px;
+    height: 40px;
+    padding: 0 12px;
+  }
+  .modal-footer .btn .material-icons-round { font-size: 17px; }
 }
