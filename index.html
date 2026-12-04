@@ -155,7 +155,7 @@
 
 <div id="snackbar"><span class="material-icons-round" id="snack-icon">check_circle</span><span id="snack-text"></span></div>
 
-<div class="modal-overlay" id="addModal" onclick="if(event.target===this)closeAddModal()">
+<div class="modal-overlay" id="addModal" onclick="overlayClose(event, closeAddModal)">
   <div class="modal-box">
     <div class="modal-handle"></div>
     <div class="modal-hdr">
@@ -194,7 +194,7 @@
   </div>
 </div>
 
-<div class="modal-overlay" id="catModal" onclick="if(event.target===this)closeCatModal()">
+<div class="modal-overlay" id="catModal" onclick="overlayClose(event, closeCatModal)">
   <div class="modal-box" style="width:420px">
     <div class="modal-handle"></div>
     <div class="modal-hdr">
@@ -216,7 +216,7 @@
   </div>
 </div>
 
-<div class="modal-overlay" id="ghModal" onclick="if(event.target===this)closeGHModal()">
+<div class="modal-overlay" id="ghModal" onclick="overlayClose(event, closeGHModal)">
   <div class="modal-box">
     <div class="modal-handle"></div>
     <div class="modal-hdr">
@@ -251,7 +251,7 @@
   </div>
 </div>
 
-<div class="modal-overlay" id="batchEditModal" onclick="if(event.target===this)closeBatchEditModal()">
+<div class="modal-overlay" id="batchEditModal" onclick="overlayClose(event, closeBatchEditModal)">
   <div class="modal-box">
     <div class="modal-handle"></div>
     <div class="modal-hdr">
@@ -270,7 +270,7 @@
   </div>
 </div>
 
-<div class="modal-overlay" id="wmModal" onclick="if(event.target===this)closeWmModal()">
+<div class="modal-overlay" id="wmModal" onclick="overlayClose(event, closeWmModal)">
   <div class="modal-box">
     <div class="modal-handle"></div>
     <div class="modal-hdr">
