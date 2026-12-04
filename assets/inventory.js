@@ -302,9 +302,9 @@ function renderList(){
   document.getElementById('statsBar').innerHTML=`<span class="stat">范围：${catLabel}</span><span class="stat">总数量：<b>${total}</b> 枚</span><span class="stat">总面值：<b>${money.toFixed(2)}</b> 元</span>`;
 }
 function cardTap(id,e){
+  if(!editMode) return;
   if(e.target.tagName==='INPUT'||e.target.closest('button'))return;
-  if(selectedIds.length>0){toggleSel(id);}
-  else{editItem(id);}
+  toggleSel(id);
 }
 function tableTap(id,e){
   if(!editMode) return;
@@ -1029,6 +1029,10 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () 
   document.querySelectorAll('.modal-box').forEach(box => {
     let startY = 0, dy = 0, dragging = false;
     box.addEventListener('touchstart', e => {
+      // 输入类控件聚焦或按在输入控件上时不启动下拉
+      const ae = document.activeElement;
+      if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
+      if (e.target.closest('input, textarea, select')) return;
       const body = box.querySelector('.modal-body');
       if (body && e.target.closest('.modal-body') && body.scrollTop > 0) return;
       startY = e.touches[0].clientY;
@@ -1057,3 +1061,21 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () 
     box.addEventListener('touchcancel', finish);
   });
 })();
+
+/* ===== 浮层点击关闭（输入焦点时只失焦） ===== */
+let _lastFocusEl = null;
+function _snapFocus() { _lastFocusEl = document.activeElement; }
+document.addEventListener('mousedown', _snapFocus, true);
+document.addEventListener('touchstart', _snapFocus, { capture: true, passive: true });
+
+function overlayClose(e, closeFn) {
+  if (e.target !== e.currentTarget) return;
+  const el = _lastFocusEl;
+  if (el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) {
+    _lastFocusEl = null;
+    setTimeout(() => { try { el.blur(); } catch (err) {} }, 0);
+    return;
+  }
+  _lastFocusEl = null;
+  if (typeof closeFn === 'function') closeFn();
+}
